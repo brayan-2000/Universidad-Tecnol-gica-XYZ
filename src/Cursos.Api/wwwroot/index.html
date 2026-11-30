@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <title>Gestión de cursos | Universidad XYZ</title>
+  <link rel="stylesheet" href="/site.css?v=2">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Universidad Tecnológica XYZ">
+      <span class="brand-mark">XYZ</span>
+      <span class="brand-name">Universidad Tecnológica <strong>XYZ</strong></span>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="http://localhost:3001/">Estudiantes</a>
+      <a class="active" href="http://localhost:3002/">Cursos</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">ADMINISTRACIÓN ACADÉMICA</p>
+      <h1>Gestión de cursos</h1>
+      <p>Registra y administra la oferta académica de la universidad.</p>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">DATOS DEL CURSO</p>
+            <h2 id="form-title">Registrar curso</h2>
+          </div>
+        </div>
+        <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+        <form id="course-form">
+          <div class="form-grid">
+            <label>
+              Código
+              <input name="codigo" required maxlength="30" autocomplete="off" placeholder="CUR-001">
+            </label>
+            <label>
+              Nombre del curso
+              <input name="nombre" required maxlength="120" placeholder="Bases de datos">
+            </label>
+            <label>
+              Créditos
+              <input name="creditos" type="number" required min="1" max="30" step="1" placeholder="4">
+            </label>
+            <label>
+              Docente
+              <input name="docente" required maxlength="120" placeholder="Nombre del docente">
+            </label>
+          </div>
+          <div class="form-actions">
+            <button id="submit-button" class="button button-primary" type="submit">Guardar curso</button>
+            <button id="cancel-button" class="button button-secondary" type="reset" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel list-panel" aria-labelledby="list-title">
+        <div class="panel-heading list-heading">
+          <div>
+            <p class="eyebrow">REGISTROS</p>
+            <h2 id="list-title">Cursos</h2>
+          </div>
+          <div class="list-tools">
+            <span id="record-count" class="record-count" aria-live="polite">Cargando...</span>
+            <button id="refresh-button" class="button button-secondary" type="button">Actualizar</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Curso</th>
+                <th scope="col">Créditos</th>
+                <th scope="col">Docente</th>
+                <th scope="col"><span class="visually-hidden">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody id="course-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <footer>Universidad Tecnológica XYZ <span>·</span> Microservicio de cursos</footer>
+  </main>
+</body>
+</html>

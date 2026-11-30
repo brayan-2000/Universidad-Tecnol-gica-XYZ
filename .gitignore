@@ -1,0 +1,7 @@
+.env
+coverage/
+**/bin/
+**/obj/
+.vs/
+.idea/
+TestResults/

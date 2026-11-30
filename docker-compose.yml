@@ -1,0 +1,66 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Copia .env.example a .env y configura la contraseña}
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/localhost/1433'"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  estudiantes:
+    build:
+      context: .
+      args:
+        PROJECT: src/Estudiantes.Api/Estudiantes.Api.csproj
+        APP_DLL: Estudiantes.Api.dll
+    environment:
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__Estudiantes: "Server=sqlserver,1433;Database=db_estudiantes;User Id=sa;Password=${MSSQL_SA_PASSWORD:?Configura MSSQL_SA_PASSWORD};Encrypt=True;TrustServerCertificate=True"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    ports:
+      - "3001:8080"
+
+  cursos:
+    build:
+      context: .
+      args:
+        PROJECT: src/Cursos.Api/Cursos.Api.csproj
+        APP_DLL: Cursos.Api.dll
+    environment:
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__Cursos: "Server=sqlserver,1433;Database=db_cursos;User Id=sa;Password=${MSSQL_SA_PASSWORD:?Configura MSSQL_SA_PASSWORD};Encrypt=True;TrustServerCertificate=True"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    ports:
+      - "3002:8080"
+
+  gateway:
+    build:
+      context: .
+      args:
+        PROJECT: src/Gateway.Api/Gateway.Api.csproj
+        APP_DLL: Gateway.Api.dll
+    environment:
+      ASPNETCORE_HTTP_PORTS: 8080
+      ReverseProxy__Clusters__estudiantes__Destinations__api__Address: http://estudiantes:8080/
+      ReverseProxy__Clusters__cursos__Destinations__api__Address: http://cursos:8080/
+    depends_on:
+      - estudiantes
+      - cursos
+    ports:
+      - "3000:8080"
+
+volumes:
+  sqlserver-data:

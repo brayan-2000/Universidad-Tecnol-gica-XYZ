@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <title>Gestión de estudiantes | Universidad XYZ</title>
+  <link rel="stylesheet" href="/site.css?v=2">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Universidad Tecnológica XYZ">
+      <span class="brand-mark">XYZ</span>
+      <span class="brand-name">Universidad Tecnológica <strong>XYZ</strong></span>
+    </a>
+    <nav aria-label="Secciones">
+      <a class="active" href="http://localhost:3001/">Estudiantes</a>
+      <a href="http://localhost:3002/">Cursos</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">ADMINISTRACIÓN ACADÉMICA</p>
+      <h1>Gestión de estudiantes</h1>
+      <p>Registra y administra la información de los estudiantes de la universidad.</p>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">DATOS DEL ESTUDIANTE</p>
+            <h2 id="form-title">Registrar estudiante</h2>
+          </div>
+        </div>
+        <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+        <form id="student-form">
+          <div class="form-grid">
+            <label>
+              Código
+              <input name="codigo" required maxlength="30" autocomplete="off" placeholder="EST-001">
+            </label>
+            <label>
+              Correo electrónico
+              <input name="correo" type="email" required maxlength="254" autocomplete="email" placeholder="estudiante@universidad.edu">
+            </label>
+            <label>
+              Nombres
+              <input name="nombres" required maxlength="100" autocomplete="given-name" placeholder="Nombres">
+            </label>
+            <label>
+              Apellidos
+              <input name="apellidos" required maxlength="100" autocomplete="family-name" placeholder="Apellidos">
+            </label>
+            <label class="field-wide">
+              Carrera
+              <input name="carrera" required maxlength="120" placeholder="Ingeniería de Sistemas">
+            </label>
+          </div>
+          <div class="form-actions">
+            <button id="submit-button" class="button button-primary" type="submit">Guardar estudiante</button>
+            <button id="cancel-button" class="button button-secondary" type="reset" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel list-panel" aria-labelledby="list-title">
+        <div class="panel-heading list-heading">
+          <div>
+            <p class="eyebrow">REGISTROS</p>
+            <h2 id="list-title">Estudiantes</h2>
+          </div>
+          <div class="list-tools">
+            <span id="record-count" class="record-count" aria-live="polite">Cargando...</span>
+            <button id="refresh-button" class="button button-secondary" type="button">Actualizar</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Nombres</th>
+                <th scope="col">Apellidos</th>
+                <th scope="col">Correo</th>
+                <th scope="col">Carrera</th>
+                <th scope="col"><span class="visually-hidden">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody id="student-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <footer>Universidad Tecnológica XYZ <span>·</span> Microservicio de estudiantes</footer>
+  </main>
+</body>
+</html>
